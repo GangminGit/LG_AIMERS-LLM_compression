@@ -1,0 +1,30 @@
+LoRA + gptq
+
+qkvo up down
+16 32
+
+training
+50000
+512
+4
+
+gsm8k kmmlu redux 필요
+------------------------------------------
+evaluation
+
+source exaone-env/bin/activate
+nvidia-smi
+export VLLM_ATTENTION_BACKEND=TRITON_ATTN
+export VLLM_USE_FLASHINFER=0
+
+ls /mnt/e/Projects/AIMERS
+
+lm-eval run \
+  --model vllm \
+  --model_args pretrained=/mnt/e/Projects/AIMERS/01_Experiment/gptq_speed_l19_exaone4/model,gpu_memory_utilization=0.80,max_model_len=4096,max_gen_toks=256,tensor_parallel_size=1 \
+  --tasks gsm8k \
+  --batch_size auto \
+  --limit 128 \
+  --output_path /mnt/e/Projects/AIMERS/01_Experiment/gptq_speed_l19_exaone4/results_gsm8k.json
+
+pkill -f vllm || true
